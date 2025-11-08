@@ -1,0 +1,14 @@
+frontend:
+  image: quiz-frontend:latest
+  replicaCount: 1
+backend:
+  image: quiz-backend:latest
+  replicaCount: 1
+postgres:
+  enabled: true
+  image: postgres:15
+  postgresqlDatabase: quizdb
+  postgresqlUsername: postgres
+  postgresqlPassword: postgres
+ingress:
+  enabled: false

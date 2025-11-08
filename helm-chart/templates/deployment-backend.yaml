@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: quiz-backend
+spec:
+  replicas: {{ .Values.backend.replicaCount }}
+  selector:
+    matchLabels: { app: quiz-backend }
+  template:
+    metadata: { labels: { app: quiz-backend } }
+    spec:
+      containers:
+        - name: backend
+          image: {{ .Values.backend.image }}
+          ports: [ { containerPort: 8080 } ]
+          env:
+            - name: SPRING_DATASOURCE_URL
+              value: "jdbc:postgresql://quiz-postgres:5432/{{ .Values.postgres.postgresqlDatabase }}"
+            - name: SPRING_DATASOURCE_USERNAME
+              value: "{{ .Values.postgres.postgresqlUsername }}"
+            - name: SPRING_DATASOURCE_PASSWORD
+              value: "{{ .Values.postgres.postgresqlPassword }}"
